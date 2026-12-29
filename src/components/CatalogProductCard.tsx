@@ -127,7 +127,7 @@ export function CatalogProductCard({
   }
 
   return (
-    <article className="relative flex flex-col rounded-2xl border border-border bg-white p-3 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+    <article className="relative flex flex-col rounded-2xl border border-border bg-white p-3 shadow-[0_1px_4px_rgba(17,24,39,0.04)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(17,24,39,0.07)]">
       <div className="relative">
         <Link href={ROUTES.productInfo} onClick={openProduct} className="block">
           <ProductArt hue={offer.product.imageHue} label={offer.product.imageLabel} imageUrl={offer.product.imageUrl} />

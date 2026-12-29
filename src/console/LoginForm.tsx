@@ -71,7 +71,7 @@ export function ConsoleLoginForm({
       </div>
       <h1 className="mt-4 text-center text-2xl font-semibold">Sign in to Console</h1>
       <p className="mt-2 text-center text-sm text-stone-500">
-        Sellers and admins only. Email and password — OTP is not required.
+        Sellers and admins only.
       </p>
       <form onSubmit={onSubmit} className="mt-8 space-y-4">
         <Field label="Email">

@@ -823,6 +823,7 @@ export function createApplicationRequest(input: {
   shopDeliveryEnabled?: boolean;
   lat?: number;
   lng?: number;
+  pinCode?: string;
 }) {
   return apiFetch<{ application: RawApplication; shop: RawShop }>("/api/applications", {
     method: "POST",
@@ -846,6 +847,7 @@ export function patchApplicationRequest(
     email?: string;
     phone?: string;
     address?: string;
+    pinCode?: string;
     gstin?: string;
     categoryIds?: string[];
     notes?: string;
@@ -915,6 +917,7 @@ export type RawShop = {
   ownerUserId: string;
   description?: string | null;
   address: string;
+  pinCode?: string | null;
   lat: number;
   lng: number;
   rating: number | string;
@@ -1100,6 +1103,7 @@ export type RawApplication = {
   email: string;
   phone: string;
   address: string;
+  pinCode?: string | null;
   gstin?: string | null;
   categoryIds?: string[];
   notes?: string | null;
@@ -1142,6 +1146,7 @@ export function mapShop(raw: RawShop): Shop {
     categoryIds: raw.categoryIds ?? [],
     description: raw.description ?? "",
     address: raw.address,
+    pinCode: raw.pinCode ?? undefined,
     coordinates: { lat: asNumber(raw.lat), lng: asNumber(raw.lng) },
     rating: asNumber(raw.rating),
     reviews: asNumber(raw.reviewCount ?? raw.reviews),
@@ -1781,6 +1786,7 @@ export function mapApplication(raw: RawApplication): SellerApplication {
     email: raw.email,
     phone: raw.phone,
     address: raw.address,
+    pinCode: raw.pinCode ?? undefined,
     gstin: raw.gstin ?? "",
     categoryIds: raw.categoryIds ?? [],
     notes: raw.notes ?? "",

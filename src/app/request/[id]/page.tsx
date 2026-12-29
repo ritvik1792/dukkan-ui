@@ -114,12 +114,9 @@ function RequestStatusPage() {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
-      <p className="text-xs uppercase tracking-wider text-stone-500">Availability request</p>
-      <h1 className="mt-1 text-2xl font-semibold">{product?.name ?? "Product"}</h1>
+      <h1 className="text-2xl font-semibold">{product?.name ?? "Product"}</h1>
       <p className="mt-2 text-sm text-stone-500">
         Status <span className="font-medium text-ink">{request.status}</span>
-        {" · "}
-        Wave {request.waveIndex + 1}
         {request.maxBudget != null ? (
           <>
             {" · "}

@@ -180,20 +180,11 @@ function ShopDashboardContent() {
 
   return (
     <div className="page-shell space-y-6 py-6 sm:py-8">
-      {/* ── Breadcrumb only (no Overview / Menu tabs) ── */}
-      <div className="flex flex-wrap items-center gap-2 border-b border-border pb-3 text-xs text-muted">
-        <Link href="/" className="hover:text-rose-600">Home</Link>
-        <span>/</span>
-        <Link href="/search?filter=shops" className="hover:text-rose-600">Shops</Link>
-        <span>/</span>
-        <span className="max-w-[200px] truncate font-semibold text-ink">{shop.name}</span>
-      </div>
-
-      {/* ── Swiggy Dineout Style Hero Card ── */}
+      {/* ── Shop Hero Card ── */}
       <div className="overflow-hidden rounded-3xl border border-border bg-white shadow-sm">
         <div className="grid grid-cols-1 md:grid-cols-12">
           {/* Shop Visual */}
-          <div className="relative h-60 bg-gradient-to-br from-rose-100 via-rose-50 to-zinc-100 md:col-span-5 md:h-auto">
+          <div className="relative h-56 bg-gradient-to-br from-rose-50 via-champagne to-white md:col-span-5 md:h-auto">
             {shop.imageUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -202,15 +193,23 @@ function ShopDashboardContent() {
                 className="h-full w-full object-cover"
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center text-7xl opacity-40">
-                🏪
+              <div className="flex h-full w-full items-center justify-center text-primary/35">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-16 w-16" aria-hidden>
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
               </div>
             )}
-            <div className="absolute bottom-3 left-3 flex gap-2">
-              <span className="rounded-lg bg-black/70 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
-                📸 Verified Provider
-              </span>
-            </div>
+            {shop.verified && (
+              <div className="absolute bottom-3 left-3 flex gap-2">
+                <span className="inline-flex items-center gap-1 rounded-lg bg-black/75 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="h-3.5 w-3.5 text-emerald-400" aria-hidden>
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                  Verified
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Shop Header Details */}
@@ -264,7 +263,7 @@ function ShopDashboardContent() {
 
                 {modes.length > 0 && (
                   <span className="rounded-full bg-rose-50 px-3 py-1 text-xs font-semibold text-rose-600">
-                    🚚 {modes.map((m) => (m === "partner" ? "Partner delivery" : "Self delivery")).join(" + ")}
+                    {modes.map((m) => (m === "partner" ? "Partner delivery" : "Self delivery")).join(" + ")}
                   </span>
                 )}
 
@@ -272,17 +271,24 @@ function ShopDashboardContent() {
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name} ${shop.address}`)}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-full border border-border bg-white px-3 py-1 text-xs font-medium text-ink transition hover:bg-zinc-50"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-xs font-medium text-ink transition hover:bg-zinc-50"
                 >
-                  📍 Directions
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 text-muted" aria-hidden>
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  Directions
                 </a>
 
                 {ownerPhone && (
                   <a
                     href={`tel:${ownerPhone}`}
-                    className="rounded-full border border-border bg-white px-3 py-1 text-xs font-medium text-ink transition hover:bg-zinc-50"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border bg-white px-3 py-1 text-xs font-medium text-ink transition hover:bg-zinc-50"
                   >
-                    📞 Call
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 text-muted" aria-hidden>
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    Call
                   </a>
                 )}
               </div>
@@ -295,7 +301,7 @@ function ShopDashboardContent() {
                   href={`${ROUTES.serviceBook}?serviceId=${encodeURIComponent(primaryService.id)}`}
                   className="btn-primary btn-md flex-1 text-center font-bold sm:flex-initial"
                 >
-                  📅 Book a Table / Appointment
+                  Book a slot
                 </Link>
               )}
               {(productsAllowed || servicesAllowed) && (
@@ -311,8 +317,7 @@ function ShopDashboardContent() {
                   }}
                   className="btn-secondary btn-md"
                 >
-                  {activeListing === "products" ? "🛍️" : "✨"} Browse {listingLabel} (
-                  {activeListing === "products" ? offers.length : services.length})
+                  Browse {listingLabel} ({activeListing === "products" ? offers.length : services.length})
                 </button>
               )}
             </div>
@@ -336,35 +341,29 @@ function ShopDashboardContent() {
             {shopCoupons.map((coupon) => (
               <div
                 key={coupon.id}
-                className="flex min-w-[16rem] shrink-0 flex-col justify-between rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40 p-4 transition hover:bg-emerald-50"
+                className="flex min-w-[15rem] shrink-0 flex-col justify-between rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40 p-4 transition hover:bg-emerald-50"
               >
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                      EXCLUSIVE
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => copyCode(coupon.code)}
-                      className="text-xs font-bold text-rose-600 hover:underline"
-                    >
-                      Copy
-                    </button>
-                  </div>
-                  <h3 className="mt-2 text-sm font-bold text-ink">
+                  <h3 className="text-sm font-bold text-ink">
                     Flat {coupon.discountPercent}% Off
                   </h3>
                   <p className="mt-0.5 text-xs text-muted">
                     {coupon.minOrderAmount > 0
                       ? `On orders above ${formatInr(coupon.minOrderAmount)}`
-                      : "No minimum purchase required"}
+                      : "No minimum order"}
                   </p>
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-emerald-200/60 pt-2">
                   <span className="font-mono text-xs font-bold uppercase tracking-wider text-emerald-800">
                     {coupon.code}
                   </span>
-                  <span className="text-[10px] text-muted">Tap to copy</span>
+                  <button
+                    type="button"
+                    onClick={() => copyCode(coupon.code)}
+                    className="text-xs font-bold text-primary hover:underline"
+                  >
+                    Copy
+                  </button>
                 </div>
               </div>
             ))}

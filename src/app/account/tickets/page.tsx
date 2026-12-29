@@ -101,7 +101,7 @@ export default function AccountTicketsPage() {
               <option value="complaint">Complaint</option>
             </Select>
           </Field>
-          <Field label="Related dukkan">
+          <Field label="Related shop">
             <Select value={shopId} onChange={(e) => setShopId(e.target.value)}>
               {state.shops.map((s) => (
                 <option key={s.id} value={s.id}>

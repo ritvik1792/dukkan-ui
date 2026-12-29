@@ -58,7 +58,7 @@ export function DeliveryPicker({
         >
           <p className="text-sm font-semibold">Shop delivery</p>
           <p className={`mt-1 text-xs ${value === "shop" ? "text-white/70" : "text-stone-500"}`}>
-            This dukkan sends its own rider · ₹{shop.shopDeliveryFee} fee
+            Delivered by shop · ₹{shop.shopDeliveryFee} fee
           </p>
         </button>
       )}

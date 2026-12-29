@@ -4,7 +4,6 @@ import { LogoMark } from "@/components/LogoMark";
 import { Field, TextInput } from "@/components/ui/Field";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useApp } from "@/context/AppContext";
-import { BRAND } from "@/lib/constants";
 import { useMotionRouter } from "@/lib/motion";
 import { ROUTES } from "@/lib/routes";
 import { validateEmail } from "@/services/auth";
@@ -62,10 +61,7 @@ function LoginForm() {
         <LogoMark className="h-14 w-14" />
       </div>
       <h1 className="mt-4 text-center text-2xl font-semibold">Sign in</h1>
-      <p className="mt-2 text-center text-sm text-stone-500">
-        Email and password for {BRAND.name}. No OTP required right now.
-      </p>
-      <form onSubmit={onSubmit} className="mt-8 space-y-4">
+      <form onSubmit={onSubmit} className="mt-6 space-y-4">
         <Field label="Email">
           <TextInput
             type="email"
@@ -93,19 +89,14 @@ function LoginForm() {
           {busy ? "Signing in…" : "Sign in"}
         </button>
       </form>
-      <p className="mt-6 text-center text-sm text-stone-500">
-        <Link href={ROUTES.forgotPassword} className="underline">
+      <div className="mt-6 flex items-center justify-center gap-4 text-sm text-stone-500">
+        <Link href={ROUTES.forgotPassword} className="hover:text-ink hover:underline">
           Forgot password?
         </Link>
-        {" · "}
-        <Link href={ROUTES.signup} className="underline">
-          Sign up
+        <Link href={ROUTES.signup} className="hover:text-ink hover:underline">
+          Create account
         </Link>
-        {" · "}
-        <Link href={ROUTES.home} className="underline">
-          Home
-        </Link>
-      </p>
+      </div>
     </div>
   );
 }

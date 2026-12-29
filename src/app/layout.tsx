@@ -14,10 +14,12 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+import { BRAND } from "@/lib/constants";
+
 export const metadata: Metadata = {
-  title: "Pink Carrot — products, shops & services near you",
+  title: `${BRAND.name} — ${BRAND.tagline}`,
   description:
-    "Discover local products, shops, services, and people near you. Book appointments or request help on Pink Carrot.",
+    "Discover local shops, groceries, fashion, beauty, and neighborhood services near you. Supporting local businesses.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

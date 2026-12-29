@@ -2,7 +2,7 @@ export function ProductArt({
   hue,
   label,
   imageUrl,
-  className = "h-36",
+  className = "h-44",
 }: {
   hue: number;
   label: string;

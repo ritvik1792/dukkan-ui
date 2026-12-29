@@ -11,6 +11,7 @@ export type SellerIntentValues = {
   serviceCategoryIds: string[];
   businessName: string;
   address: string;
+  pinCode: string;
   gstin: string;
   notes: string;
   partnerDelivery: boolean;
@@ -28,6 +29,7 @@ export function emptySellerIntent(defaults?: Partial<SellerIntentValues>): Selle
     serviceCategoryIds: [],
     businessName: "",
     address: "",
+    pinCode: "",
     gstin: "",
     notes: "",
     partnerDelivery: true,
@@ -55,6 +57,9 @@ export function sellerIntentError(values: SellerIntentValues, requireDetails: bo
   }
   if (values.address.trim().length < 4) {
     return "Enter your shop or service address.";
+  }
+  if (!/^\d{6}$/.test(values.pinCode.trim())) {
+    return "Enter a valid 6-digit shop PIN code.";
   }
   return "";
 }
@@ -176,6 +181,17 @@ export function SellerIntentFields({
               rows={2}
             />
           </Field>
+          <Field label="Shop PIN code" hint="6 digits (service area)">
+            <TextInput
+              required
+              inputMode="numeric"
+              maxLength={6}
+              pattern="\d{6}"
+              value={values.pinCode}
+              onChange={(e) => set("pinCode", e.target.value.replace(/\D/g, "").slice(0, 6))}
+              placeholder="e.g. 110001"
+            />
+          </Field>
           <Field
             label="Location"
             hint={values.pin ? "GPS pinned" : `defaults to ${locationLabel}`}
@@ -190,6 +206,10 @@ export function SellerIntentFields({
                   ...values,
                   pin: { coordinates, accuracyM },
                   address: resolved?.formattedAddress || values.address,
+                  pinCode:
+                    resolved?.postcode?.replace(/\D/g, "").slice(0, 6).length === 6
+                      ? resolved.postcode.replace(/\D/g, "").slice(0, 6)
+                      : values.pinCode,
                 });
               }}
               onClear={() => set("pin", null)}

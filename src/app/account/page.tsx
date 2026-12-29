@@ -43,17 +43,16 @@ export default function AccountSettingsPage() {
   if (!isAuthenticated || !user) {
     return (
       <div className="mx-auto max-w-md px-4 py-16 text-center">
-        <p className="text-xs uppercase tracking-wider text-stone-400">Profile</p>
-        <h1 className="mt-1 text-xl font-semibold">Sign in to manage your profile</h1>
+        <h1 className="text-xl font-semibold">Sign in to manage your account</h1>
         <p className="mt-2 text-sm text-stone-500">
-          Phone OTP login saves your details and addresses.
+          View your saved addresses, orders, and bookings.
         </p>
         <button
           type="button"
           onClick={() => openAuth()}
-          className="mt-6 inline-block rounded-full bg-carrot px-5 py-2 text-sm text-white"
+          className="btn-primary mt-6"
         >
-          Sign in with phone
+          Sign in
         </button>
       </div>
     );
@@ -111,7 +110,7 @@ function RadiusSection() {
     <section className="space-y-4 rounded-2xl bg-white p-5">
       <div>
         <h2 className="font-semibold">Location &amp; delivery</h2>
-        <p className="text-sm text-stone-500">Where we look for nearby dukkans, and how far.</p>
+        <p className="text-sm text-stone-500">Choose your area and search radius.</p>
       </div>
       <div className="flex items-start justify-between gap-3 rounded-xl border border-border p-3">
         <div className="min-w-0">
@@ -394,18 +393,18 @@ function OfferingsSection() {
     <section className="space-y-3 rounded-2xl bg-white p-5">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="font-semibold">{selling ? "Products & services" : "Sell on Pink Carrot"}</h2>
+          <h2 className="font-semibold">{selling ? "Products & services" : "Sell or provide services"}</h2>
           <p className="text-sm text-stone-500">
             {selling
               ? "Add more shop categories or services to the same profile. You don’t need a second account."
-              : "Offer products, services, or both from this account. You can add more later."}
+              : "Apply from your account to sell products, provide services, or both."}
           </p>
         </div>
         <Link
           href="/sell"
           className="shrink-0 rounded-full bg-carrot px-4 py-2 text-sm text-white"
         >
-          {selling ? "Add more" : "Start selling"}
+          {selling ? "Add more" : "Apply"}
         </Link>
       </div>
       {selling && (

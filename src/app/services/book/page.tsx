@@ -336,10 +336,10 @@ function BookForm() {
 
             {/* Slots grid */}
             <div className="mt-4 space-y-4">
-              <div className="flex items-center gap-2 border-b border-zinc-100 pb-2 text-xs font-bold uppercase tracking-wider text-muted">
-                <span>🍽️ Available Slots</span>
-                <span className="text-[11px] font-normal text-stone-400">
-                  ({service.durationMinutes ? `${service.durationMinutes} min session` : "Table / slot"})
+              <div className="flex items-center gap-2 border-b border-zinc-100 pb-2 text-xs font-semibold text-ink">
+                <span>Available slots</span>
+                <span className="font-normal text-stone-500">
+                  ({service.durationMinutes ? `${service.durationMinutes} min` : "Session"})
                 </span>
               </div>
 
@@ -369,35 +369,18 @@ function BookForm() {
           </section>
         )}
 
-        {/* ── Card 4: Booking Option & Special Perks ── */}
+        {/* ── Card 4: Booking Notes ── */}
         <section className="rounded-3xl border border-border bg-white p-5 shadow-sm sm:p-6">
-          <div className="mb-3 flex items-center justify-between">
+          <div className="mb-3 flex items-center justify-between gap-2">
             <h2 className="text-sm font-bold text-ink sm:text-base">
-              Booking options {selectedSlot ? `for ${selectedSlot.timeLabel}` : ""}
+              Booking details {selectedSlot ? `for ${selectedSlot.timeLabel}` : ""}
             </h2>
-            <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-xs font-bold text-rose-600">
-              ⚡ Instant Confirmation
+            <span className="rounded-full bg-champagne px-2.5 py-0.5 text-xs font-medium text-ink">
+              Pay at shop
             </span>
           </div>
 
-          <div className="rounded-2xl border border-rose-100 bg-rose-50/40 p-4">
-            <div className="flex items-start gap-3">
-              <span className="text-2xl">🎁</span>
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-rose-600">
-                  Dukkan Exclusive
-                </p>
-                <p className="text-sm font-bold text-ink">
-                  Flat 25% Off on Total Bill + Priority Seating
-                </p>
-                <p className="mt-0.5 text-xs text-muted">
-                  No pre-payment needed. Special offer applied automatically upon arrival.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-4">
+          <div className="mt-2">
             <Field label="Special Requests or Dietary Notes (optional)">
               <TextArea
                 value={notes}

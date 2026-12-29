@@ -97,6 +97,7 @@ function SellApplyForm() {
         shopDeliveryEnabled: intent.shopDelivery,
         lat: origin?.lat,
         lng: origin?.lng,
+        pinCode: intent.pinCode.trim(),
       });
       dispatch({ type: "upsertShop", shop: mapShop(created.shop) });
       dispatch({ type: "addApplication", application: mapApplication(created.application) });
@@ -107,6 +108,7 @@ function SellApplyForm() {
           name: ownerName.trim() || user.name,
           email: email.trim() || user.email,
           phone: phone.trim() || user.phone,
+          pinCode: intent.pinCode.trim() || user.pinCode,
           role: "seller",
           shopId: created.shop.id,
         },
@@ -121,7 +123,7 @@ function SellApplyForm() {
 
   return (
     <>
-      <h1 className="text-3xl font-semibold">{adding ? "Add categories or services" : "Sell on Pink Carrot"}</h1>
+      <h1 className="text-3xl font-semibold">{adding ? "Add categories or services" : "Sell or provide services"}</h1>
       <p className="mt-2 text-sm text-stone-500">
         {adding
           ? "Add product categories or service offerings to your existing profile. Bookings go live after admin review."

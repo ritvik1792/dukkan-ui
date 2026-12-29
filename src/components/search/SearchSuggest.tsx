@@ -290,8 +290,8 @@ export function SearchSuggest({
 
   const inputClass =
     variant === "header"
-      ? "w-full rounded-xl border border-white/10 bg-ink/80 px-4 py-2.5 text-sm text-white placeholder:text-white/45 outline-none focus:ring-2 focus:ring-carrot/50"
-      : "w-full flex-1 rounded-2xl border border-white/15 bg-white px-4 py-3 text-base text-ink outline-none ring-carrot/40 placeholder:text-ink/40 focus:ring-2";
+      ? "w-full rounded-xl border border-border bg-champagne/80 px-4 py-2 text-sm text-ink placeholder:text-muted outline-none transition focus:border-ink/30 focus:bg-white focus:ring-2 focus:ring-primary/15"
+      : "w-full flex-1 rounded-xl border border-transparent bg-transparent px-3 py-2.5 text-sm text-ink outline-none placeholder:text-muted sm:text-base";
 
   const showDropdown = open && query.trim().length > 0 && (items.length > 0 || loading);
 

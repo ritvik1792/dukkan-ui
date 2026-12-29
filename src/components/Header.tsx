@@ -38,54 +38,70 @@ export function Header() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 overflow-visible border-b border-white/10 bg-ink text-white">
+    <header className="sticky top-0 z-40 overflow-visible border-b border-border bg-white/95 text-ink backdrop-blur-md">
       <div className="page-shell flex min-w-0 items-center gap-2 py-3 sm:gap-3">
         <button
           type="button"
           aria-label="Open categories"
           onClick={() => setMenuOpen(true)}
-          className="shrink-0 rounded-xl p-2.5 hover:bg-white/10"
+          className="shrink-0 rounded-xl p-2.5 text-ink hover:bg-primary-light"
         >
-          <span className="block h-0.5 w-5 bg-white" />
-          <span className="mt-1 block h-0.5 w-5 bg-white" />
-          <span className="mt-1 block h-0.5 w-5 bg-white" />
+          <span className="block h-0.5 w-5 bg-ink" />
+          <span className="mt-1 block h-0.5 w-5 bg-ink" />
+          <span className="mt-1 block h-0.5 w-5 bg-ink" />
         </button>
 
-        <Link href="/" className="flex min-w-0 shrink items-center gap-2">
+        <Link href="/" className="flex min-w-0 shrink items-center gap-2.5">
           <LogoMark />
           <div className="min-w-0 leading-tight">
-            <div className="truncate text-base font-bold tracking-tight sm:text-lg">{BRAND.name}</div>
-            <div className="text-[10px] uppercase tracking-[0.18em] text-rose-gold">Near you</div>
+            <div className="truncate text-base font-extrabold tracking-tight text-ink sm:text-lg">
+              {BRAND.name}
+            </div>
+            <div className="truncate text-[10px] font-semibold tracking-wide text-primary">
+              {BRAND.tagline}
+            </div>
           </div>
         </Link>
 
         <SearchSuggest
           variant="header"
-          className="hidden min-w-0 flex-1 md:block"
+          className="hidden min-w-0 flex-1 lg:block"
           onNavigated={() => setMenuOpen(false)}
         />
 
-        <LocationChip className="hidden max-w-sm shrink md:block" />
+        <LocationChip className="hidden max-w-sm shrink lg:block" />
 
-        <nav className="ml-auto flex shrink-0 items-center gap-0.5 text-sm sm:gap-1">
+        <nav className="ml-auto flex shrink-0 items-center gap-1 text-sm sm:gap-1.5">
+          <Link
+            href={ROUTES.home}
+            className="hidden rounded-full px-3 py-1.5 font-medium text-ink transition hover:bg-primary-light hover:text-primary lg:block"
+          >
+            Home
+          </Link>
+          <Link
+            href={ROUTES.search}
+            className="hidden rounded-full px-3 py-1.5 font-medium text-ink transition hover:bg-primary-light hover:text-primary lg:block"
+          >
+            Search
+          </Link>
           {showConsole && (
             <Link
               href={ROUTES.consoleDashboard}
-              className="hidden rounded-xl px-3 py-2 hover:bg-white/10 sm:block"
+              className="hidden rounded-full px-3 py-1.5 font-medium text-ink transition hover:bg-primary-light hover:text-primary sm:block"
             >
               Console
             </Link>
           )}
-          <NotificationBell />
+          <NotificationBell tone="light" />
           <Link
             href="/cart"
-            className="relative rounded-xl bg-carrot px-2.5 py-2 font-semibold text-white shadow-sm ring-1 ring-white/10 hover:brightness-105 sm:px-3"
+            className="relative rounded-full bg-primary px-3 py-2 font-semibold text-white shadow-sm transition hover:bg-primary-hover sm:px-3.5"
           >
             Cart
             <span
               key={displayCartCount}
               aria-hidden={displayCartCount === 0}
-              className={`cart-badge absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[11px] text-ink ${
+              className={`cart-badge absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border border-primary-border bg-white px-1 text-[11px] font-bold text-primary ${
                 displayCartCount === 0 ? "invisible" : ""
               }`}
             >
@@ -96,7 +112,7 @@ export function Header() {
         </nav>
       </div>
 
-      <div className="page-shell space-y-2 pb-3 md:hidden">
+      <div className="page-shell space-y-2 pb-3 lg:hidden">
         <LocationChip className="w-full" />
         <SearchSuggest
           variant="header"
@@ -170,8 +186,8 @@ export function Header() {
                   </button>
                 </>
               )}
-              <Link href="/sell" onClick={() => setMenuOpen(false)} className="block rounded-lg px-1 py-2.5">
-                Sell on Pink Carrot
+              <Link href="/account" onClick={() => setMenuOpen(false)} className="block rounded-lg px-1 py-2.5">
+                Sell or provide services
               </Link>
             </div>
           </div>

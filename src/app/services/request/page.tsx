@@ -69,7 +69,6 @@ function RequestForm() {
 
   return (
     <div className="page-shell max-w-lg py-10">
-      <p className="text-xs uppercase tracking-wider text-stone-400">Request a service</p>
       <h1 className="text-2xl font-semibold">{service.name}</h1>
       {provider && <p className="text-sm text-stone-500">{provider.name}</p>}
       <form onSubmit={submit} className="mt-6 space-y-4 rounded-2xl bg-white p-6">

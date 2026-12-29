@@ -68,18 +68,20 @@ export function AdCarousel({
       />
       <div
         key={slideKey}
-        className="ad-carousel-slide relative grid gap-5 p-5 md:grid-cols-[1.2fr_0.8fr] md:gap-6 md:p-7"
+        className={`ad-carousel-slide relative grid gap-5 p-5 md:gap-6 md:p-7 ${
+          ad.imageUrl ? "md:grid-cols-[1.2fr_0.8fr]" : ""
+        }`}
       >
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-rose-gold sm:text-xs">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-gold">
             {state.settings.quickDeliveryEnabled || ad.badge?.toLowerCase() !== "quick delivery"
               ? ad.badge
-              : "Sponsored"}
+              : "Featured"}
           </p>
-          <h2 className="mt-1.5 max-w-xl text-xl font-semibold tracking-tight sm:mt-2 md:text-3xl">
+          <h2 className="mt-1.5 max-w-xl text-xl font-semibold tracking-tight sm:mt-2 md:text-2xl">
             {ad.title}
           </h2>
-          <p className="mt-2 max-w-lg text-sm text-white/75 md:mt-3 md:text-base">{ad.subtitle}</p>
+          <p className="mt-2 max-w-lg text-sm text-white/75 md:text-base">{ad.subtitle}</p>
           <Link
             href={productHref ? ROUTES.productInfo : ad.href}
             onClick={() => {
@@ -90,21 +92,16 @@ export function AdCarousel({
             {ad.cta}
           </Link>
         </div>
-        <div className="hidden items-center justify-center md:flex">
-          {ad.imageUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
+        {ad.imageUrl && (
+          <div className="hidden items-center justify-center md:flex">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={ad.imageUrl}
               alt=""
               className="h-36 w-full rounded-2xl object-cover"
             />
-          ) : (
-            <div
-              className="h-36 w-36 rounded-full opacity-80 transition-[background] duration-700"
-              style={{ background: `hsl(${ad.hue} 38% 58%)` }}
-            />
-          )}
-        </div>
+          </div>
+        )}
       </div>
       {slides.length > 1 && (
         <div className="relative flex items-center justify-between px-4 pb-3.5 sm:px-5 sm:pb-4">

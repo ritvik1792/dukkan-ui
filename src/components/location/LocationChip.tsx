@@ -22,7 +22,8 @@ export function LocationChip({
   const [draft, setDraft] = useState(String(shopRadiusKm));
   const rootRef = useRef<HTMLDivElement>(null);
   const panelId = useId();
-  const onDark = tone === "header";
+  const onDark = false;
+  const isHero = tone === "hero";
 
   useEffect(() => {
     if (open) setDraft(String(shopRadiusKm));
@@ -68,23 +69,21 @@ export function LocationChip({
         <button
           type="button"
           onClick={openLocation}
-          className={`flex min-w-0 flex-1 items-center gap-2 rounded-full px-3 py-1.5 text-left ${
-            onDark ? "bg-white/10 hover:bg-white/15" : "bg-white ring-1 ring-black/10"
+          className={`flex min-w-0 flex-1 items-center gap-2 rounded-xl px-3 py-1.5 text-left transition ${
+            isHero
+              ? "bg-transparent hover:bg-champagne/70"
+              : "bg-champagne/70 ring-1 ring-border hover:bg-champagne"
           }`}
         >
-          {onDark ? (
-            <PinIcon className="h-3.5 w-3.5 shrink-0 text-rose-gold" />
-          ) : (
-            <span aria-hidden>📍</span>
-          )}
+          <PinIcon className="h-3.5 w-3.5 shrink-0 text-primary" />
           <span className="min-w-0 flex-1">
-            <span className={`block text-[10px] uppercase tracking-wide ${onDark ? "text-white/60" : "text-stone-400"}`}>
+            <span className={`block text-[10px] uppercase tracking-wide ${onDark ? "text-white/60" : "text-muted"}`}>
               Search location
             </span>
-            <span className="block truncate font-semibold">{locationLabel}</span>
+            <span className="block truncate font-semibold text-ink">{locationLabel}</span>
           </span>
         </button>
-        <span className={onDark ? "shrink-0 text-white/70" : "shrink-0 text-stone-500"}>around</span>
+        <span className={onDark ? "shrink-0 text-white/70" : "shrink-0 text-muted"}>around</span>
         <button
           type="button"
           aria-expanded={open}
@@ -93,10 +92,10 @@ export function LocationChip({
             setDraft(String(shopRadiusKm));
             setOpen((current) => !current);
           }}
-          className={`shrink-0 rounded-full px-2 py-0.5 font-semibold ${
+          className={`shrink-0 rounded-full px-2.5 py-0.5 font-semibold transition ${
             onDark
               ? "bg-white/15 hover:bg-white/25"
-              : "bg-rose-50 text-rose-700 hover:bg-rose-100"
+              : "bg-primary-subtle text-primary hover:bg-primary-border"
           }`}
         >
           {shopRadiusKm} km

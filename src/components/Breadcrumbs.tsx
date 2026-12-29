@@ -26,7 +26,7 @@ const SEGMENT_LABELS: Record<string, string> = {
   account: "Account",
   orders: "Orders",
   tickets: "Support",
-  sell: "Sell on Pink Carrot",
+  sell: "Sell or provide services",
   seller: "Seller",
   admin: "Admin",
   application: "Application",
@@ -120,13 +120,21 @@ function useAutoCrumbs(): Crumb[] {
   return crumbs;
 }
 
+const HIDE_BREADCRUMB_PATHS = new Set([
+  "/login",
+  "/signup",
+  "/forgot-password",
+  "/reset-password",
+]);
+
 export function Breadcrumbs({ items }: { items?: Crumb[] }) {
+  const pathname = usePathname();
   const hydrated = useIsHydrated();
   const auto = useAutoCrumbs();
   const crumbs = items ?? auto;
   // Shop and product names come from client state, so the server markup must not
   // paint those crumbs or React reports a hydration error.
-  if (!hydrated || crumbs.length === 0) return null;
+  if (!hydrated || HIDE_BREADCRUMB_PATHS.has(pathname) || crumbs.length === 0) return null;
 
   return (
     <nav aria-label="Breadcrumb" className="border-b border-border/70 bg-white/70">

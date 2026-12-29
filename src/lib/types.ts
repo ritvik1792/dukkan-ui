@@ -218,6 +218,7 @@ export type Shop = {
   categoryIds: string[];
   description: string;
   address: string;
+  pinCode?: string;
   coordinates: Coordinates;
   rating: number;
   reviews: number;
@@ -667,6 +668,7 @@ export type SellerApplication = {
   email: string;
   phone: string;
   address: string;
+  pinCode?: string;
   coordinates?: Coordinates;
   gstin: string;
   categoryIds: string[];

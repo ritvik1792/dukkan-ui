@@ -83,10 +83,10 @@ export function AdminDashboard() {
               <tr>
                 <th className="px-4 py-3">Dukkan</th>
                 <th className="px-4 py-3">Status</th>
-                <th className="px-4 py-3">Revenue</th>
-                <th className="px-4 py-3">Orders</th>
-                <th className="px-4 py-3">Products</th>
-                <th className="px-4 py-3">Rating</th>
+                <th className="px-4 py-3 text-right">Revenue</th>
+                <th className="px-4 py-3 text-right">Orders</th>
+                <th className="px-4 py-3 text-right">Products</th>
+                <th className="px-4 py-3 text-right">Rating</th>
               </tr>
             </thead>
             <tbody>
@@ -105,13 +105,13 @@ export function AdminDashboard() {
                   <td className="px-4 py-3">
                     <StatusPill>{titleCase(row.shop.status)}</StatusPill>
                   </td>
-                  <td className="px-4 py-3">{formatInr(row.revenue)}</td>
-                  <td className="px-4 py-3">{row.orders}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3 text-right tabular-nums">{formatInr(row.revenue)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">{row.orders}</td>
+                  <td className="px-4 py-3 text-right tabular-nums">
                     {row.liveListingCount}
                     <span className="text-stone-400"> / {row.listingCount}</span>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3 text-right tabular-nums">
                     {row.rating ? row.rating.toFixed(1) : "—"}
                     <span className="text-stone-400"> · {row.reviewCount}</span>
                   </td>

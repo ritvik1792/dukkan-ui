@@ -75,12 +75,11 @@ export default function CartPage() {
           <div className="rounded-2xl border border-border bg-white px-5 py-4">
             <h1 className="text-2xl font-semibold">Shopping Cart</h1>
             <p className="mt-1 text-sm text-stone-600">
-              Your {summary.itemCount} item{summary.itemCount === 1 ? "" : "s"} come from{" "}
-              {shipments.length} seller{shipments.length === 1 ? "" : "s"}, so this order arrives in{" "}
+              {summary.itemCount} item{summary.itemCount === 1 ? "" : "s"} from{" "}
+              {shipments.length} shop{shipments.length === 1 ? "" : "s"} ·{" "}
               <span className="font-semibold text-ink">
                 {deliveryCountLabel(summary.deliveryCount)}
               </span>
-              . Each seller is delivered separately and charged its own delivery fee.
             </p>
           </div>
 
@@ -94,7 +93,7 @@ export default function CartPage() {
                 >
                   <header className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-cream px-5 py-3">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-stone-500">
+                      <p className="text-xs font-medium text-stone-500">
                         Delivery {index + 1} of {shipments.length}
                       </p>
                       <p className="mt-0.5 font-semibold">

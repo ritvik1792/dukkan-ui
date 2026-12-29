@@ -2,13 +2,12 @@
 
 @theme inline {
   /* Rich charcoal / espresso for dark header anchors */
-  --color-ink: #18181b;
-  /* Brand Pink — vibrant, appetizing, balanced (neither fluorescent neon nor dull muddy brown) */
-  --color-primary: #e11d48;
-  --color-primary-hover: #be123c;
-  --color-primary-light: #fff1f3;
-  --color-primary-subtle: #ffe4e6;
-  --color-primary-border: #fecdd3;
+  --color-ink: #111827;
+  --color-primary: #d81b60;
+  --color-primary-hover: #ad1457;
+  --color-primary-light: #fdf2f6;
+  --color-primary-subtle: #fce7ef;
+  --color-primary-border: #f5c6d8;
   /* Backward-compatible alias for existing markup */
   --color-carrot: var(--color-primary);
   --color-carrot-hover: var(--color-primary-hover);
@@ -23,14 +22,14 @@
   --color-deal-light: #ecfdf5;
   --color-deal-border: #a7f3d0;
   /* Clean surfaces & borders (fresh white & light slate canvas, not dull beige) */
-  --color-cream: #fafafa;
-  --color-champagne: #f4f5f7;
-  --color-surface: #f8f9fa;
-  --color-border: #e4e4e7;
-  --color-muted: #64748b;
-  --color-ember: #ea580c;
-  --color-background: #f8f9fa;
-  --color-foreground: #18181b;
+  --color-cream: #f9fafb;
+  --color-champagne: #f3f4f6;
+  --color-surface: #f6f7f9;
+  --color-border: #e5e7eb;
+  --color-muted: #6b7280;
+  --color-ember: #d81b60;
+  --color-background: #f6f7f9;
+  --color-foreground: #111827;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -62,15 +61,15 @@ body {
   padding: 0.625rem 1.25rem;
   border: 1px solid transparent;
   box-shadow:
-    0 1px 2px rgb(225 29 72 / 0.12),
-    0 2px 8px rgb(225 29 72 / 0.22);
+    0 1px 2px rgb(216 27 96 / 0.14),
+    0 2px 8px rgb(216 27 96 / 0.24);
 }
 
 .btn-primary:hover:not(:disabled) {
   background: var(--color-primary-hover);
   box-shadow:
-    0 4px 14px rgb(225 29 72 / 0.32),
-    0 1px 2px rgb(225 29 72 / 0.15);
+    0 4px 14px rgb(216 27 96 / 0.34),
+    0 1px 2px rgb(216 27 96 / 0.16);
 }
 
 .btn-primary:disabled {

@@ -42,7 +42,6 @@ export default function AccountLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="page-shell py-8">
-      <p className="text-xs uppercase tracking-wider text-stone-400">Account</p>
       <h1 className="text-2xl font-semibold">{user.name}</h1>
       <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-start">
         <aside className="w-full shrink-0 md:w-56">

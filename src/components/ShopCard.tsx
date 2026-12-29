@@ -83,49 +83,62 @@ export function ShopCard({
     <Link
       href={`${ROUTES.shopDashboard}?id=${encodeURIComponent(shop.id)}`}
       onClick={() => selectShop(shop.id)}
-      className={`flex snap-start flex-col overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(15,23,42,0.08)] ring-1 ring-border/80 transition duration-300 ease-out hover:-translate-y-1 hover:shadow-lg ${
-        layout === "grid" ? "w-full" : "min-w-[16.5rem] flex-[1_0_18rem] sm:flex-[1_0_19rem]"
+      className={`group flex snap-start flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-[0_2px_10px_rgba(17,24,39,0.04)] transition duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(17,24,39,0.08)] ${
+        layout === "grid" ? "w-full" : "min-w-[17rem] flex-[1_0_18.5rem] sm:flex-[1_0_19.5rem]"
       }`}
     >
-      <div className="relative">
+      <div className="relative overflow-hidden">
         <ShopArt shop={shop} />
-        {!isShopOpenNow(shop) && (
-          <span className="absolute left-3 top-3 rounded-md bg-black/70 px-1.5 py-0.5 text-[11px] font-semibold text-white">
+        {isShopOpenNow(shop) ? (
+          <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-white/95 px-2 py-0.5 text-[11px] font-bold text-emerald-700 shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+            Open
+          </span>
+        ) : (
+          <span className="absolute right-3 top-3 rounded-md bg-ink/80 px-2 py-0.5 text-[11px] font-semibold text-white">
             Closed
           </span>
         )}
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/75 via-ink/30 to-transparent px-3 pb-3 pt-12">
-          <div className="flex items-end justify-between gap-2">
-            <h3 className="min-w-0 line-clamp-2 text-[17px] font-bold leading-tight text-white drop-shadow">
-              {shop.name}
-            </h3>
-            {shop.rating > 0 && (
-              <span className="inline-flex shrink-0 items-center gap-0.5 rounded-md bg-emerald-700 px-1.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
-                <StarMark />
-                {shop.rating.toFixed(1)}
-              </span>
-            )}
-          </div>
-        </div>
       </div>
 
-      <div className="space-y-1 px-3 py-2.5 text-[12px] text-muted">
-        <div className="flex items-start justify-between gap-3">
-          <p className="min-w-0 truncate font-medium text-ink/90">{categoryNames.join(" • ") || "Local dukkan"}</p>
+      <div className="space-y-1 px-3.5 py-3 text-[12px] text-muted">
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="min-w-0 truncate text-[15px] font-bold tracking-tight text-ink">
+            {shop.name}
+          </h3>
+          {shop.rating > 0 ? (
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-700 px-1.5 py-0.5 text-[11px] font-bold text-white tabular-nums">
+              <StarMark />
+              {shop.rating.toFixed(1)}
+            </span>
+          ) : (
+            <span className="shrink-0 rounded-md bg-champagne px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-muted">
+              New
+            </span>
+          )}
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <p className="min-w-0 truncate font-medium text-ink/75">{categoryNames.join(" · ") || "Local store"}</p>
+          <p className="shrink-0 font-semibold text-ink/80 tabular-nums">{formatDistance(shop.distanceKm)}</p>
+        </div>
+        <div className="flex items-center justify-between gap-3 text-[11px]">
+          <p className="min-w-0 truncate">{shopLocality(shop.address)}</p>
           <p className="shrink-0 tabular-nums">
             {shop.minOrderAmount > 0 ? `${formatInr(shop.minOrderAmount)} min` : "No min"}
           </p>
         </div>
-        <div className="flex items-start justify-between gap-3">
-          <p className="min-w-0 truncate">{shopLocality(shop.address)}</p>
-          <p className="shrink-0 font-medium text-ink/75 tabular-nums">{formatDistance(shop.distanceKm)}</p>
-        </div>
       </div>
 
       {headline && (
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-rose-100 bg-rose-50/70 px-3 py-1.5 text-[11px] font-semibold text-rose-700">
-          <p className="min-w-0 truncate">🏷️ {headline}</p>
-          {more > 0 && <span className="shrink-0 font-bold text-rose-600">+ {more} more</span>}
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-border/80 bg-primary-light/60 px-3.5 py-2 text-[11px] font-semibold text-primary">
+          <span className="flex min-w-0 items-center gap-1.5 truncate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-3.5 w-3.5 shrink-0" aria-hidden>
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+              <line x1="7" y1="7" x2="7.01" y2="7" />
+            </svg>
+            <span className="truncate">{headline}</span>
+          </span>
+          {more > 0 && <span className="shrink-0 font-bold text-primary-hover">+{more}</span>}
         </div>
       )}
     </Link>

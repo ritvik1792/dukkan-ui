@@ -74,10 +74,7 @@ export function SignupForm() {
         <LogoMark className="h-14 w-14" />
       </div>
       <h1 className="mt-4 text-center text-2xl font-semibold">Create an account</h1>
-      <p className="mt-2 text-center text-sm text-stone-500">
-        Shop nearby. Want to sell? Apply after you sign up.
-      </p>
-      <form onSubmit={onSubmit} className="mt-8 space-y-4">
+      <form onSubmit={onSubmit} className="mt-6 space-y-4">
         <Field label="Name">
           <TextInput
             autoComplete="name"

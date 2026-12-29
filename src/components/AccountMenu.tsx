@@ -93,14 +93,14 @@ export function AccountMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex min-w-[52px] items-center gap-1 rounded-xl px-2 py-1 text-left text-white hover:bg-white/10"
+        className="flex min-w-[52px] items-center gap-1 rounded-full px-2.5 py-1.5 text-left text-ink transition hover:bg-primary-light"
       >
-        <AccountIcon className="h-6 w-6 shrink-0 sm:hidden" />
+        <AccountIcon className="h-6 w-6 shrink-0 text-ink sm:hidden" />
         <span className="hidden leading-tight sm:block">
-          <span className="block text-[11px] text-white/85">
+          <span className="block text-[11px] text-muted">
             {isAuthenticated && firstName ? `Hello, ${firstName}` : "Hello, sign in"}
           </span>
-          <span className="block text-[13px] font-bold">Account &amp; lists</span>
+          <span className="block text-[13px] font-bold text-ink">Account</span>
         </span>
         <span className="sr-only sm:hidden">Account menu</span>
       </button>
@@ -213,8 +213,8 @@ export function AccountMenu() {
               <MenuLink href="/" onClick={close}>
                 Your recommendations
               </MenuLink>
-              <MenuLink href="/sell" onClick={close}>
-                Sell on Pink Carrot
+              <MenuLink href="/account" onClick={close}>
+                Sell or provide services
               </MenuLink>
               {isStaffRole(user.role) && (
                 <MenuLink href={ROUTES.consoleDashboard} onClick={close}>

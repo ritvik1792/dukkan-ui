@@ -338,7 +338,6 @@ function SearchResultsView() {
   return (
     <div className="page-shell flex gap-6 py-6">
       <aside className="hidden w-48 shrink-0 lg:block">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-stone-400">Menu</p>
         <CategoryList activeId={categoryId || undefined} />
         {showProducts && hasProducts && (
           <div className="mt-6 space-y-3">
@@ -364,8 +363,7 @@ function SearchResultsView() {
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs font-medium uppercase tracking-wider text-stone-400">{heading}</p>
-            <h1 className="mt-1 text-2xl font-semibold">
+            <h1 className="text-2xl font-semibold">
               {q ? `Results for “${q}”` : heading === "All" ? "Explore near you" : heading}
             </h1>
           </div>

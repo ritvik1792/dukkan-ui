@@ -11,7 +11,9 @@ export const AREA_LABEL_MAX_KM = 15;
 
 export const BRAND = {
   name: "Pink Carrot",
-  tagline: "Products, shops & services near you.",
+  tagline: "Shop Local. Live Better.",
+  communityHeadline: "Supporting Local Businesses",
+  communitySubtext: "Together for a stronger community",
 };
 
 export const STORAGE_KEY = "dukkan-frontend-state-v5";

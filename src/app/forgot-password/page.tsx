@@ -31,9 +31,12 @@ export default function ForgotPasswordPage() {
     try {
       const res = await forgotPasswordRequest(email.trim());
       setMessage(res.message || GENERIC_SUCCESS);
-    } catch {
-      // Still show the generic message — do not leak API reachability quirks as existence.
-      setMessage(GENERIC_SUCCESS);
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Unable to send reset request right now. Please try again.",
+      );
     } finally {
       setBusy(false);
     }
